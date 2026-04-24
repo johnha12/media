@@ -1,0 +1,139 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Myra"
+    },
+    {
+      "name": "Vernon Kessler",
+      "id": 2
+    },
+    {
+      "name": "Fannie Block",
+      "id": 3
+    },
+    {
+      "name": "Mrs. Florence Morissette",
+      "id": 4
+    },
+    {
+      "name": "Melinda Hilpert",
+      "id": 6
+    },
+    {
+      "name": "Forrest Hamill",
+      "id": 7
+    },
+    {
+      "name": "Clara Waelchi",
+      "id": 8
+    }
+  ],
+  "albums": [
+    {
+      "id": 10,
+      "title": "hiking trip",
+      "userId": 1
+    },
+    {
+      "userId": 1,
+      "title": "Bespoke Granite Table",
+      "id": 11
+    },
+    {
+      "userId": 1,
+      "title": "Unbranded Frozen Towels",
+      "id": 12
+    },
+    {
+      "userId": 1,
+      "title": "Elegant Granite Table",
+      "id": 13
+    },
+    {
+      "userId": 2,
+      "title": "Generic Plastic Pants",
+      "id": 14
+    },
+    {
+      "userId": 3,
+      "title": "Oriental Soft Pants",
+      "id": 15
+    },
+    {
+      "userId": 1,
+      "title": "Bespoke Frozen Pizza",
+      "id": 17
+    },
+    {
+      "userId": 2,
+      "title": "Unbranded Granite Towels",
+      "id": 18
+    }
+  ],
+  "photos": [
+    {
+      "id": 1
+    },
+    {
+      "albumId": 14,
+      "url": "https://loremflickr.com/150/150/abstract?lock=8318",
+      "id": 4
+    },
+    {
+      "albumId": 14,
+      "url": "https://loremflickr.com/150/150/abstract?lock=41156",
+      "id": 5
+    },
+    {
+      "albumId": 18,
+      "url": "https://loremflickr.com/150/150/abstract?lock=94165",
+      "id": 6
+    },
+    {
+      "albumId": 18,
+      "url": "https://loremflickr.com/150/150/abstract?lock=17159",
+      "id": 7
+    },
+    {
+      "albumId": 14,
+      "url": "https://loremflickr.com/150/150/abstract?lock=26130",
+      "id": 13
+    },
+    {
+      "albumId": 18,
+      "url": "https://loremflickr.com/150/150/abstract?lock=45180",
+      "id": 14
+    },
+    {
+      "albumId": 18,
+      "url": "https://loremflickr.com/150/150/abstract?lock=27492",
+      "id": 15
+    },
+    {
+      "albumId": 18,
+      "url": "https://loremflickr.com/150/150/abstract?lock=68769",
+      "id": 16
+    },
+    {
+      "albumId": 18,
+      "url": "https://loremflickr.com/150/150/abstract?lock=83099",
+      "id": 17
+    },
+    {
+      "albumId": 18,
+      "url": "https://loremflickr.com/150/150/abstract?lock=31997",
+      "id": 18
+    },
+    {
+      "albumId": 18,
+      "url": "https://loremflickr.com/150/150/abstract?lock=43344",
+      "id": 19
+    },
+    {
+      "albumId": 14,
+      "url": "https://loremflickr.com/150/150/abstract?lock=89355",
+      "id": 20
+    }
+  ]
+}

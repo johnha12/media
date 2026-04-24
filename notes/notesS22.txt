@@ -1,0 +1,147 @@
+modern async w/ redux toolkit query
+
+introducing redux toolkit query
+- module included in library
+- api: slice, thunks, hooks (hook is what we want)
+- interface to fetch data 
+- import createApi from @reduxjs/toolkit...
+- create endpoints for api => redux toolkit automate hooks 
+- query keyword is to read/fetch. mutation keyword is to change 
+- RTK query is very heavy duty. does everything.
+
+creating RTK query api 
+1. identify group of related requests that your app needs to make
+2. make a new file that will create the api
+3. api needs to store ton of state related data. request, status, error, add a 'reducerPath'
+4. api needs to know how and where to send requests. add 'baseQuery'
+5. add endpoints 'req' and 'write'
+6. export all automatically generated hooks
+7. connect api to store. reducer, middleware, and listeners
+8. export hooks from the store/index.js file
+9. use generated hooks in component
+- 3 kinds of records: users, albums, photos
+- api here is for front-end side 
+- now: import { createApi } from '@reduxjs/toolkit/query/react'
+- configuration object createApi() will grow to be very large 
+- reducerPath will have ton of state tied to it 
+  - store all state related stuff 
+
+creating an endpoint 
+- RTK will configure fetch. I wont have to worry about fetching 
+  - fetchBaseQuery => pre-configured fetch 
+- endpoints automatically called
+- takes query, user object 
+- path url will be joined with baseQuery
+- query string => params 
+- fetchAlbums => get hook: albumsApi.useFetchAlbumsQuery()
+
+using the generated hook
+- export all generated hooks 
+- connect api. a little more involved 
+- make use of setupListeners 1 time 
+- export hooks from store/index.js. not required but good to have central place
+- need to pass user into hook 
+
+a few immediate notes 
+- when build api, add endpoints function => return object of keys values
+  - key generate custom hooks 
+  - if key change => hook name will change 
+- need to pass in user into hook 
+- components may be rendered several different times. but RTK will run function once 
+
+rendering the list 
+- going to render albums, add an add album to each user 
+- next add button to add random new album 
+
+changing data w/ mutations 
+- button to add new randomly generated album
+- post request w/ title and userId
+
+request de-duplication
+- use library to set up auto data fetching 
+  - use tag system 
+- RTK know to not make duplicate requests
+
+some internals of RTK query
+- window.store = store <= temporary to mess w/ store during development
+
+refetching w/ tags
+- fetch data, then mutate data => data out of sync 
+- queries will have tags. can invalidate tags later 
+  - mark fetched data stale/out of date, wipe data 
+  - re-fetch w/ same args 
+- mark endpoints w/ string, then refer to them later 
+- providesTags and invalidatesTags: ['Album']
+  - so when I run func w/ invalidatesTags, other func will re-fetch
+
+fine- grained tag validation
+- right now multiple endpoints have 'album' tag
+  - they all get stale. but only need 1 of them to be stale 
+- tags can be strings or object s/ id/type 
+- for this project => { type: 'album', id: user.id}
+  - can be more specific when invalidating tag 
+- change providesTags to be a function
+
+styling fix ups 
+
+refactoring the list 
+- delete item 
+- delete path: [path]/albums/[itemId]
+- new component: AlbumsListItem. 
+  - use current code, extract into individual component 
+
+remove implementation
+- add endpoint to albumsApi file. 
+- can write code for endpoints first, then invalidatesTags later
+- no need to know user, just need album.id 
+- hook generated is use[NameOfFunction]Mutation
+- useRemoveAlbumMutation() returns: [removeAlbum, results]
+- disable button when loading => loading={results.isLoading}
+
+easy tag invalidation 
+- want to re-fetch after deleting album 
+- need to invalidate id of user.id 
+- user stuff: passed in user. album stuff: album is passed
+  - album have userId property 
+  - only works because album object has userId 
+  - later try to invalidatesTags w/out userId property 
+
+getting clever w/ cache tags 
+- can provide removeAlbum with object of {album, user} to remove album 
+  - but this is a band-aid solution. try something else 
+- try to make clever tag design 
+  - ex. tags: { type: 'Album', id: album.id}, {type: 'UsersAlbums', id: user.id}
+
+more clever tag implementation
+- provide many different tags 
+- isFetching will be set to true. everytime i make request 
+
+photos feature overview
+- randomly generated. tie to albumId 
+
+lots of photos setup 
+- photos recieve album as a prop 
+- fetchBaseQuery 
+
+adding the endpoints
+- import... from '@reduxjs/toolkit/query' dont create custom hooks
+  - need '@reduxjs/toolkit/query/react'
+
+creating a photo 
+
+showing the list of photos
+- make sure to refresh server 
+
+adding mouse over delete 
+- 
+
+refetching data automatically
+- delete: invalidate tag of none existing photo.id
+- add: invalidata tag of album that photo is added to
+
+
+
+
+
+
+

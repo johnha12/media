@@ -1,0 +1,90 @@
+interfacing w/ api's using async thunks
+
+dependencies
+- npm install
+- npm start 
+- package.json script: add => "start:server": "json-server --watch db.json --port 3005",
+- need to run 2 terminals/programs
+  - npm run start:server
+- npm install react-redux
+
+app overview 
+- data fetching w/ redux 
+- request to outside api, find list of users 
+- add user, create new user w/ random generated name 
+- able to delete user
+- can expand each user to show album of photos
+  - can add/delete album
+  - once expanded, will show photos
+  - can add photos
+- data is saved and later can fetch data
+- our code, redux store <=> JSON server, all data
+- few things
+  - assume user is on bandwidth constrained connection
+  - data-loading must be near perfect
+  - start w/ fetching plain RTK, then use RTK query
+- aiming to fetch minimum data
+  - ex. first users, then albums
+
+api server setup
+- json server. data storage, request to it 
+
+component files
+- adding files that were included
+
+adding a few components
+- added button and panel that I made
+- work on UsersList 
+- made a component. now need to work on redux store. slice, fetch data
+
+creating the redux store
+- need to export store 
+
+thinking about data structuring 
+- represent records in json and redux store 
+- make sure albums are tied to correct user 
+  - similarally pictures tied to right albums 
+- first way: object representing each users. denormalized
+- 2nd way, normalized: store different data
+  - list of albums (which includes owner), list of users 
+- can write a filter function to get all albums that belong to a user
+- denormalized: easy if data is structured, and project won't change
+- normalized: more flexible, little code can figure out relationships. 
+  downside is that we need to write more code
+- usually use normalized format in redux apps
+  - server and app can handle/store data differently. if needed 
+- slice for users, albums, pictures
+
+reminder on request conventions 
+- json server: list of users, albums, photos 
+- post request to make user 
+  - make user w/ name, server will assign an id 
+  - edit, delete, other things 
+
+data fetching techniques 
+- options: 
+  - async thunk functions (users)
+  - redux toolkit query (albums/photos)
+- going to use both techniques for practice 
+- component, dispatch action => redux store, state => component
+- never make a request inside reducer 
+  - reducers should always be synchronous, operate on their arguments
+
+optional async thunk section 
+- rest of section is optional. 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
